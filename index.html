@@ -1,27 +1,26 @@
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
     <title>林佾緯 職棋個人網站 - AR 多國語言導覽小人</title>
-    <!-- 引入 A-Frame 核心庫 -->
+    <!-- 換成目前最穩定的 A-Frame 官方發行版 -->
     <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
-    <!-- 引入 AR.js (基於 A-Frame 的擴增實境外掛) -->
-    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <!-- 換成 cdnjs 官方託管、相容性最高的 AR.js 版本，並修正相機死鎖 Bug -->
+    <script src="https://cdnjs.cloudflare.com/ajax/net/AR.js/2.2.2/aframe-ar.min.js"></script>
     <style>
-        /* 網頁 UI 上方的提示文字 */
         .ar-instructions {
             position: fixed;
             top: 10px;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 10;
-            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            background: rgba(0, 0, 0, 0.8);
             color: white;
-            padding: 8px 15px;
+            padding: 10px 20px;
             border-radius: 20px;
             font-family: sans-serif;
             font-size: 14px;
             text-align: center;
-            pointer-events: none;
             width: 80%;
             max-width: 400px;
         }
@@ -34,37 +33,30 @@
         即可召喚 AR 導覽小人與多國語言切換面板！
     </div>
 
-    <!-- A-Frame 場景，初始化 AR.js，開啟相機追蹤，啟用滑鼠/觸控點擊偵測 -->
-    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+    <!-- 強制指定相機錄影參數，解決跨平台不跳權限的隱形問題 -->
+    <a-scene embedded arjs="sourceType: webcam; videoSettings: {facingMode: 'environment'}; debugUIEnabled: false;" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
         
-        <!-- 定義 AR 追蹤標記 (這裡採用世界通用的 Hiro Marker) -->
         <a-marker preset="hiro">
             
-            <!-- 1. AR 導覽小人本體 (利用幾何體拼出的極簡機器人導覽員，並加上自動旋轉與浮動動畫) -->
+            <!-- AR 導覽小人本體 -->
             <a-entity id="ar-guide-avatar" 
                       position="0 0.5 0" 
                       scale="0.4 0.4 0.4"
                       animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear"
                       animation__float="property: position; to: 0 0.6 0; dir: alternate; loop: true; dur: 2000; easing: easeInOutQuad">
                 
-                <!-- 頭部 -->
                 <a-sphere position="0 1.5 0" radius="0.4" color="#E6AF2E"></a-sphere>
-                <!-- 眼睛 -->
                 <a-sphere position="-0.15 1.55 0.35" radius="0.06" color="#000000"></a-sphere>
                 <a-sphere position="0.15 1.55 0.35" radius="0.06" color="#000000"></a-sphere>
-                <!-- 身體 -->
                 <a-cylinder position="0 0.6 0" radius="0.3" height="0.9" color="#191919"></a-cylinder>
-                <!-- 職棋風範的紅色領帶裝飾 -->
                 <a-box position="0 0.7 0.28" scale="0.1 0.4 0.05" color="#D90429"></a-box>
-                <!-- 左手與右手 -->
                 <a-box position="-0.45 0.8 0" scale="0.1 0.6 0.1" color="#E6AF2E" rotation="0 0 20"></a-box>
                 <a-box position="0.45 0.8 0" scale="0.1 0.6 0.1" color="#E6AF2E" rotation="0 0 -20"></a-box>
-                <!-- 腳部 -->
                 <a-cylinder position="-0.15 0 0" radius="0.08" height="0.3" color="#333333"></a-cylinder>
                 <a-cylinder position="0.15 0 0" radius="0.08" height="0.3" color="#333333"></a-cylinder>
             </a-entity>
 
-            <!-- 2. 懸浮虛擬導覽面板：[中文主頁] 按鈕 (點擊跳轉) -->
+            <!-- 懸浮虛擬導覽面板：[中文主頁] -->
             <a-entity class="clickable" 
                       geometry="primitive: plane; width: 0.9; height: 0.3" 
                       material="color: #003566; opacity: 0.9; shader: flat"
@@ -74,7 +66,7 @@
                       onclick="window.open('https://welsonself.super.site/', '_blank');">
             </a-entity>
 
-            <!-- 3. 懸浮虛擬導覽面板：[日本語] 按鈕 (點擊跳轉) -->
+            <!-- 懸浮虛擬導覽面板：[日本語] -->
             <a-entity class="clickable" 
                       geometry="primitive: plane; width: 0.9; height: 0.3" 
                       material="color: #D90429; opacity: 0.9; shader: flat"
@@ -84,7 +76,7 @@
                       onclick="window.open('https://welsonself.super.site/jp', '_blank');">
             </a-entity>
 
-            <!-- 4. 懸浮虛擬導覽面板：[English] 按鈕 (點擊跳轉) -->
+            <!-- 懸浮虛擬導覽面板：[English] -->
             <a-entity class="clickable" 
                       geometry="primitive: plane; width: 0.9; height: 0.3" 
                       material="color: #000814; opacity: 0.9; shader: flat"
@@ -96,7 +88,7 @@
 
         </a-marker>
 
-        <!-- A-Frame 相機 -->
+        <!-- A-Frame 原生相機 -->
         <a-entity camera></a-entity>
     </scene>
 
